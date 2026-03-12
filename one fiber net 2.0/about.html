@@ -1,0 +1,497 @@
+<!doctype html>
+
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>One Fibernet | About &amp; Reviews</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#0dd7f2",
+              "background-light": "#f5f8f8",
+              "background-dark": "#102022",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .glass {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(13, 215, 242, 0.1);
+      }
+
+      .glow-text {
+        text-shadow: 0 0 15px rgba(13, 215, 242, 0.4);
+      }
+
+      .glow-border {
+        box-shadow: 0 0 20px rgba(13, 215, 242, 0.15);
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, #0dd7f2 0%, #3b82f6 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* Mobile Menu Styles */
+      .mobile-menu {
+        display: none;
+        flex-direction: column;
+        gap: 1rem;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(16px);
+        padding: 1.5rem;
+        border-radius: 1rem;
+        border: 1px solid rgba(0, 225, 255, 0.2);
+        margin-top: 1rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        z-index: 50;
+      }
+
+      .mobile-menu.active {
+        display: flex;
+      }
+
+      .nav-link {
+        padding: 0.75rem 1rem;
+        border-radius: 0.5rem;
+        transition: background-color 0.2s;
+      }
+
+      .nav-link:hover {
+        background-color: rgba(0, 225, 255, 0.1);
+      }
+
+      @media (max-width: 768px) {
+        .glow-button {
+          padding-left: 1rem;
+          padding-right: 1rem;
+          width: 100%;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen"
+  >
+    <!-- Glass Navbar -->
+    <nav class="sticky top-0 z-50 glass border-b border-primary/20 px-6 py-4">
+      <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center text-primary glow-border"
+          >
+            <span class="material-symbols-outlined text-3xl">router</span>
+          </div>
+          <h1 class="text-xl font-bold tracking-tight glow-text">
+            One Fibernet
+          </h1>
+        </div>
+        <div class="flex items-center gap-6">
+          <div class="hidden md:flex items-center gap-8">
+            <a
+              class="text-slate-400 hover:text-primary transition-colors text-sm font-medium"
+              href="index.html"
+              >Home</a
+            >
+            <a
+              class="text-slate-400 hover:text-primary transition-colors text-sm font-medium"
+              href="pricing.html"
+              >Plans</a
+            >
+            <a
+              class="text-primary glow-text text-sm font-bold border-b-2 border-primary/50 pointer-events-none"
+              href="about.html"
+              >About</a
+            >
+          </div>
+
+          <button
+            class="bg-primary hover:bg-primary/90 text-background-dark px-4 py-2 sm:px-6 sm:py-2.5 rounded-full font-bold text-sm tracking-wide transition-all shadow-[0_0_20px_rgba(13,215,242,0.3)] flex items-center gap-1 sm:gap-2"
+          >
+            <span class="material-symbols-outlined text-lg hidden sm:block"
+              >call</span
+            >
+            070554 26319
+          </button>
+
+          <!-- Menu Toggle (Visible on mobile only) -->
+          <button
+            class="md:hidden text-primary p-2 focus:outline-none flex items-center justify-center glow-text hover:scale-110 transition-transform"
+            onclick="
+              document.getElementById('mobile-nav').classList.toggle('active')
+            "
+          >
+            <span class="material-symbols-outlined text-3xl">menu</span>
+          </button>
+        </div>
+
+        <!-- Mobile Navigation Container -->
+        <nav id="mobile-nav" class="mobile-menu">
+          <a class="nav-link font-bold text-lg text-slate-300" href="index.html"
+            >Home</a
+          >
+          <a
+            class="nav-link font-bold text-lg text-slate-300"
+            href="pricing.html"
+            >Plans</a
+          >
+          <a class="nav-link font-bold text-lg text-white" href="about.html"
+            >About</a
+          >
+          <a
+            href="tel:07055426319"
+            class="glow-button bg-primary text-background-dark py-3 rounded-full font-bold mt-4 flex justify-center items-center gap-2"
+          >
+            <span class="material-symbols-outlined text-xl">call</span>
+            070554 26319
+          </a>
+        </nav>
+      </div>
+    </nav>
+    <main class="max-w-7xl mx-auto px-6 py-16">
+      <!-- Page Header -->
+      <header class="text-center mb-20">
+        <h2 class="text-5xl md:text-6xl font-black mb-6 gradient-text">
+          Trusted by Kotdwar
+        </h2>
+        <div class="flex flex-col items-center gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-3xl font-bold">4.3</span>
+            <div class="flex gap-1">
+              <span class="material-symbols-outlined text-primary fill-1"
+                >star</span
+              >
+              <span class="material-symbols-outlined text-primary fill-1"
+                >star</span
+              >
+              <span class="material-symbols-outlined text-primary fill-1"
+                >star</span
+              >
+              <span class="material-symbols-outlined text-primary fill-1"
+                >star</span
+              >
+              <span class="material-symbols-outlined text-primary/40"
+                >star</span
+              >
+            </div>
+          </div>
+          <p class="text-slate-400 text-lg">Based on 26 Google Reviews</p>
+        </div>
+      </header>
+      <!-- Reviews Grid -->
+      <section
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24"
+      >
+        <!-- Review 1 -->
+        <div
+          class="glass p-8 rounded-2xl flex flex-col gap-5 hover:border-primary/40 transition-all duration-500 group"
+        >
+          <div class="flex items-center gap-4">
+            <div
+              class="w-12 h-12 rounded-full bg-gradient-to-tr from-primary to-blue-500 flex items-center justify-center font-bold text-background-dark"
+            >
+              AN
+            </div>
+            <div class="flex-1">
+              <h4 class="font-bold">Aman Negi</h4>
+              <p class="text-xs text-slate-500">2 months ago</p>
+            </div>
+            <div class="flex gap-0.5">
+              <span
+                class="material-symbols-outlined text-primary text-sm fill-1"
+                >star</span
+              >
+              <span
+                class="material-symbols-outlined text-primary text-sm fill-1"
+                >star</span
+              >
+              <span
+                class="material-symbols-outlined text-primary text-sm fill-1"
+                >star</span
+              >
+              <span
+                class="material-symbols-outlined text-primary text-sm fill-1"
+                >star</span
+              >
+              <span
+                class="material-symbols-outlined text-primary text-sm fill-1"
+                >star</span
+              >
+            </div>
+          </div>
+          <p class="text-slate-300 leading-relaxed italic">
+            "Great service. Good internet, quick response on issues. Best in
+            Kotdwar. Highly satisfied with the speed and uptime."
+          </p>
+          <div
+            class="flex items-center gap-4 pt-4 border-t border-white/5 mt-auto"
+          >
+            <button
+              class="flex items-center gap-1.5 text-xs text-slate-500 hover:text-primary transition-colors"
+            >
+              <span class="material-symbols-outlined text-sm">thumb_up</span> 12
+            </button>
+            <button
+              class="flex items-center gap-1.5 text-xs text-slate-500 hover:text-primary transition-colors"
+            >
+              <span class="material-symbols-outlined text-sm">share</span> Share
+            </button>
+          </div>
+        </div>
+        <!-- Review 2 -->
+        <div
+          class="glass p-8 rounded-2xl flex flex-col gap-5 border-primary/30 glow-border"
+        >
+          <div class="flex items-center gap-4">
+            <div
+              class="w-12 h-12 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center font-bold text-background-dark"
+            >
+              PS
+            </div>
+            <div class="flex-1">
+              <h4 class="font-bold">Priya Sharma</h4>
+              <p class="text-xs text-slate-500">5 months ago</p>
+            </div>
+            <div class="flex gap-0.5">
+              <span
+                class="material-symbols-outlined text-primary text-sm fill-1"
+                >star</span
+              >
+              <span
+                class="material-symbols-outlined text-primary text-sm fill-1"
+                >star</span
+              >
+              <span
+                class="material-symbols-outlined text-primary text-sm fill-1"
+                >star</span
+              >
+              <span
+                class="material-symbols-outlined text-primary text-sm fill-1"
+                >star</span
+              >
+              <span
+                class="material-symbols-outlined text-primary text-sm fill-1"
+                >star</span
+              >
+            </div>
+          </div>
+          <p class="text-slate-300 leading-relaxed italic">
+            "Super fast speeds and very reliable for work from home. Highly
+            recommend for students and corporate workers alike."
+          </p>
+          <div
+            class="flex items-center gap-4 pt-4 border-t border-white/5 mt-auto"
+          >
+            <button
+              class="flex items-center gap-1.5 text-xs text-slate-500 hover:text-primary transition-colors"
+            >
+              <span class="material-symbols-outlined text-sm">thumb_up</span> 8
+            </button>
+            <button
+              class="flex items-center gap-1.5 text-xs text-slate-500 hover:text-primary transition-colors"
+            >
+              <span class="material-symbols-outlined text-sm">share</span> Share
+            </button>
+          </div>
+        </div>
+        <!-- Review 3 -->
+        <div
+          class="glass p-8 rounded-2xl flex flex-col gap-5 hover:border-primary/40 transition-all duration-500"
+        >
+          <div class="flex items-center gap-4">
+            <div
+              class="w-12 h-12 rounded-full bg-gradient-to-tr from-green-500 to-primary flex items-center justify-center font-bold text-background-dark"
+            >
+              RK
+            </div>
+            <div class="flex-1">
+              <h4 class="font-bold">Rahul Kumar</h4>
+              <p class="text-xs text-slate-500">1 year ago</p>
+            </div>
+            <div class="flex gap-0.5">
+              <span
+                class="material-symbols-outlined text-primary text-sm fill-1"
+                >star</span
+              >
+              <span
+                class="material-symbols-outlined text-primary text-sm fill-1"
+                >star</span
+              >
+              <span
+                class="material-symbols-outlined text-primary text-sm fill-1"
+                >star</span
+              >
+              <span
+                class="material-symbols-outlined text-primary text-sm fill-1"
+                >star</span
+              >
+              <span class="material-symbols-outlined text-primary/40 text-sm"
+                >star</span
+              >
+            </div>
+          </div>
+          <p class="text-slate-300 leading-relaxed italic">
+            "Consistent performance and the support team is very helpful. They
+            fixed my connection issue within 2 hours of calling."
+          </p>
+          <div
+            class="flex items-center gap-4 pt-4 border-t border-white/5 mt-auto"
+          >
+            <button
+              class="flex items-center gap-1.5 text-xs text-slate-500 hover:text-primary transition-colors"
+            >
+              <span class="material-symbols-outlined text-sm">thumb_up</span> 5
+            </button>
+            <button
+              class="flex items-center gap-1.5 text-xs text-slate-500 hover:text-primary transition-colors"
+            >
+              <span class="material-symbols-outlined text-sm">share</span> Share
+            </button>
+          </div>
+        </div>
+      </section>
+      <!-- Contact & Location Section -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div class="flex flex-col gap-8">
+          <div>
+            <h3 class="text-4xl font-black mb-4">Get in Touch</h3>
+            <p class="text-slate-400">
+              Visit our office or give us a call for instant connection support.
+            </p>
+          </div>
+          <div class="flex flex-col gap-4">
+            <!-- Location Card -->
+            <div
+              class="glass p-6 rounded-xl flex items-start gap-4 hover:bg-primary/5 transition-all"
+            >
+              <div
+                class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary glow-border"
+              >
+                <span class="material-symbols-outlined">location_on</span>
+              </div>
+              <div>
+                <h5 class="font-bold text-lg mb-1">Our Location</h5>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                  Airjaldi Office, Rajendra complex 1st Floor,<br />Kotdwar,
+                  Uttarakhand 246149
+                </p>
+              </div>
+            </div>
+            <!-- Hours Card -->
+            <div
+              class="glass p-6 rounded-xl flex items-start gap-4 hover:bg-primary/5 transition-all"
+            >
+              <div
+                class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary glow-border"
+              >
+                <span class="material-symbols-outlined">schedule</span>
+              </div>
+              <div>
+                <h5 class="font-bold text-lg mb-1">Business Hours</h5>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                  Mon-Fri: 9:00 AM - 5:30 PM<br />Sat-Sun: Closed
+                </p>
+              </div>
+            </div>
+            <!-- Call Card -->
+            <div
+              class="glass p-6 rounded-xl flex items-start gap-4 hover:bg-primary/5 transition-all"
+            >
+              <div
+                class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary glow-border"
+              >
+                <span class="material-symbols-outlined">phone_iphone</span>
+              </div>
+              <div>
+                <h5 class="font-bold text-lg mb-1">Call Us</h5>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                  +91 070554 26319<br />Email: support@onefibernet.com
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Real Interactive Map -->
+        <div
+          class="h-full min-h-[500px] w-full glass rounded-3xl border-primary/30 glow-border overflow-hidden relative"
+        >
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1738.077651010372!2d78.4607571!3d29.7581748!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3909659a5c98a15d%3A0x3c9238a4d7c9eed4!2sOne%20fibernet%2C%20Kotdwar!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+            width="100%"
+            height="100%"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          >
+          </iframe>
+        </div>
+      </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-black/80 border-t border-white/5 py-12 px-6">
+      <div
+        class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8"
+      >
+        <div class="flex flex-col gap-2 items-center md:items-start">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">router</span>
+            <span class="font-bold text-xl glow-text">One Fibernet</span>
+          </div>
+          <p class="text-slate-500 text-xs">
+            Empowering Kotdwar with high-speed fiber internet.
+          </p>
+        </div>
+        <div class="flex gap-8 text-sm text-slate-400">
+          <a class="hover:text-primary transition-colors" href="#"
+            >Privacy Policy</a
+          >
+          <a class="hover:text-primary transition-colors" href="#"
+            >Terms of Service</a
+          >
+          <a class="hover:text-primary transition-colors" href="#">Support</a>
+        </div>
+        <div class="text-slate-500 text-xs font-medium">
+          © 2024 One Fibernet. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
